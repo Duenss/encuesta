@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF1E2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C100A" media="(prefers-color-scheme: dark)">
+<title>Encuesta</title>
+<style>
+:root{
+  --fuente:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,sans-serif;
+  --naranja:#C2410C;
+  --acento-txt:#9A3412;
+  --txt:#2B1408;
+  --suave:#6B3F2A;
+  --fondo1:#FFF6EA;--fondo2:#FFE4CC;
+  --mancha1:rgba(251,191,146,.65);--mancha2:rgba(194,65,12,.18);--mancha3:rgba(255,226,190,.9);
+  --vidrio:rgba(255,255,255,.74);--vidrio-borde:rgba(255,255,255,.7);
+  --fila:rgba(255,255,255,.62);--fila-borde:rgba(154,52,18,.28);
+  --sombra:0 10px 40px rgba(120,53,15,.12);
+  --sel-bg:rgba(194,65,12,.13);
+  --campo:rgba(255,255,255,.9);
+  --foco:#1D4ED8;
+  --ok:#166534;
+}
+@media (prefers-color-scheme:dark){:root{
+  --acento-txt:#FDBA74;--txt:#FDF3E8;--suave:#E8CDB8;
+  --fondo1:#1C100A;--fondo2:#2A140A;
+  --mancha1:rgba(194,65,12,.30);--mancha2:rgba(251,146,60,.14);--mancha3:rgba(120,53,15,.40);
+  --vidrio:rgba(38,24,18,.76);--vidrio-borde:rgba(255,255,255,.14);
+  --fila:rgba(255,255,255,.07);--fila-borde:rgba(253,186,116,.38);
+  --sombra:0 10px 40px rgba(0,0,0,.45);
+  --sel-bg:rgba(251,146,60,.20);
+  --campo:rgba(0,0,0,.35);
+  --foco:#93C5FD;--ok:#86EFAC;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--fondo1)}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:var(--fuente);font-size:18px;line-height:1.5;color:var(--txt);
+  background:linear-gradient(160deg,var(--fondo1),var(--fondo2));background-attachment:fixed;overflow-x:hidden}
+.manchas{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.manchas i{position:absolute;border-radius:50%;filter:blur(70px)}
+.manchas i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:var(--mancha1);animation:flota1 26s ease-in-out infinite alternate}
+.manchas i:nth-child(2){width:50vmax;height:50vmax;right:-18vmax;top:20vh;background:var(--mancha2);animation:flota2 30s ease-in-out infinite alternate}
+.manchas i:nth-child(3){width:55vmax;height:55vmax;left:5vmax;bottom:-30vmax;background:var(--mancha3);animation:flota1 34s ease-in-out infinite alternate-reverse}
+@keyframes flota1{to{transform:translate(6vmax,5vmax)}}
+@keyframes flota2{to{transform:translate(-7vmax,-4vmax)}}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:10;background:transparent}
+.prog i{display:block;height:100%;width:0;background:var(--naranja);border-radius:0 3px 3px 0;transition:width .5s ease}
+main{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
+  max-width:600px;margin:0 auto;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+main:focus{outline:none}
+.vidrio{background:var(--vidrio);border:1px solid var(--vidrio-borde);border-radius:28px;box-shadow:var(--sombra);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--vidrio:rgba(255,250,244,.97)}
+  @media (prefers-color-scheme:dark){:root{--vidrio:rgba(38,24,18,.98)}}
+}
+@media (prefers-reduced-transparency:reduce){
+  .vidrio{-webkit-backdrop-filter:none;backdrop-filter:none;background:#FFFAF4}
+  @media (prefers-color-scheme:dark){.vidrio{background:#261812}}
+}
+.pantalla{padding:28px 22px 22px;animation:entra .42s cubic-bezier(.2,.8,.2,1) both}
+.pantalla.atras{animation-name:entraAtras}
+@keyframes entra{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes entraAtras{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+h1,h2{margin:0 0 10px;font-weight:400;letter-spacing:-.02em;line-height:1.18;color:var(--txt)}
+h1{font-size:40px;font-weight:300}
+h2{font-size:30px}
+.ayuda{margin:0 0 18px;color:var(--suave);font-size:17px}
+p{margin:0 0 14px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin:0 0 10px;font-size:30px;font-weight:400;letter-spacing:-.02em;line-height:1.18}
+.op{position:relative;display:flex;align-items:center;gap:14px;min-height:58px;margin:10px 0;padding:12px 16px;border-radius:20px;
+  background:var(--fila);border:1px solid var(--fila-borde);cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.op:active{transform:scale(.985)}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op .chk{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--suave);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.op .chk svg{width:16px;height:16px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24}
+.op:has(input:checked){background:var(--sel-bg);border-color:var(--naranja)}
+.op:has(input:checked) .chk{background:var(--naranja);border-color:var(--naranja)}
+.op:has(input:checked) .chk svg{animation:dibuja .35s .05s ease forwards}
+@keyframes dibuja{to{stroke-dashoffset:0}}
+.op:has(input:focus-visible){outline:3px solid var(--foco);outline-offset:3px}
+.op .tx{flex:1}
+.op.nose{min-height:52px;font-size:17px;color:var(--suave)}
+.op.nose:has(input:checked){color:var(--txt)}
+.campo{margin:6px 0 4px}
+label.t{display:block;font-size:15px;font-weight:600;color:var(--suave);margin:8px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:18px;color:var(--txt);background:var(--campo);border:1px solid var(--fila-borde);border-radius:16px;padding:13px 16px;min-height:52px}
+textarea{min-height:84px;resize:vertical}
+.enlace{background:none;border:0;padding:10px 4px;min-height:44px;font:inherit;font-size:16px;color:var(--acento-txt);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.botones{display:flex;gap:12px;margin-top:18px}
+.pill{flex:1;min-height:56px;padding:12px 24px;border-radius:999px;border:1px solid transparent;font:inherit;font-size:18px;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.pill:active{transform:scale(.97)}
+.pill.pri{background:var(--naranja);color:#fff;box-shadow:0 6px 18px rgba(194,65,12,.32)}
+.pill.sec{background:var(--fila);color:var(--txt);border-color:var(--fila-borde)}
+.pill.sec:hover,.pill.pri:hover{filter:brightness(1.05)}
+.pill.una{width:100%;flex:none;margin-top:10px}
+.pill.atr{flex:0 0 auto;padding-inline:26px}
+.res{padding:14px 0;border-top:1px solid var(--fila-borde)}
+.res:first-child{border-top:0}
+.res .p{display:block;font-size:16px;color:var(--suave)}
+.res .r{display:block;font-size:19px;font-weight:600;color:var(--acento-txt)}
+.res .c{display:block;font-size:16px;color:var(--suave)}
+.lista{margin-top:10px}
+.aviso{border-radius:18px;padding:12px 16px;margin:8px 0 14px;background:rgba(251,191,36,.22);border:1px solid rgba(180,83,9,.5);font-size:16px}
+.ok{border-radius:18px;padding:12px 16px;margin:12px 0 0;background:rgba(34,197,94,.16);border:1px solid rgba(22,101,52,.5);font-size:16px;color:var(--txt)}
+h3{font-size:22px;font-weight:500;margin:26px 0 6px}
+.oculto{display:none!important}
+@media (min-width:700px){.pantalla{padding:44px 44px 34px}h1{font-size:48px}h2,legend{font-size:34px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .op:has(input:checked) .chk svg{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="manchas" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="prog" id="pb" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pbi"></i></div>
+<main id="main" tabindex="-1"></main>
+
+<script>
+var SECCIONES = [{"id": "quien", "titulo": "Quién responde", "sub": "", "preguntas": [{"id": "q0", "corto": "Quién responde", "texto": "¿Quién responde?", "ayuda": "Es opcional.", "opciones": ["Encargada", "Cocina", "Mesero"], "num": false}]}, {"id": "turnos", "titulo": "Turnos y caja", "sub": "", "preguntas": [{"id": "t1", "corto": "Empieza la mañana", "texto": "¿A qué hora empieza el turno de la mañana?", "ayuda": "La primera venta del día suele salir como a las 10 de la mañana.", "opciones": ["9:00 am", "8:00 am", "10:00 am"], "num": false}, {"id": "t2", "corto": "Cambio de turno", "texto": "¿A qué hora se cambia de turno?", "ayuda": "En el sistema el cajero cambia más o menos a las 5 de la tarde.", "opciones": ["5:00 pm", "4:00 pm", "6:00 pm"], "num": false}, {"id": "t3", "corto": "Cierra el local", "texto": "¿A qué hora cierra el local?", "ayuda": "Las últimas ventas salen cerca de la medianoche, a veces pasan de las 12.", "opciones": ["12 de la noche", "11 de la noche", "1 de la mañana"], "num": false}, {"id": "t4", "corto": "Contar al cambiar turno", "texto": "Cuando cambia el turno, ¿se cuenta lo que queda?", "ayuda": "", "opciones": ["Sí, se cuenta todo", "Solo lo principal, como pollo y papa", "No se cuenta"], "num": false}, {"id": "t5", "corto": "Caja chica", "texto": "¿Cómo se maneja la caja chica entre turnos?", "ayuda": "", "opciones": ["Pasa de un turno a otro, contada", "Cada turno tiene la suya", "Solo la maneja la encargada"], "num": false}, {"id": "t6", "corto": "Quién va al mercado", "texto": "¿En qué turno se va al mercado?", "ayuda": "", "opciones": ["En el turno de la mañana", "En el turno de la tarde", "Depende del día"], "num": false}, {"id": "t7", "corto": "Encargada en turnos", "texto": "¿La encargada está en los dos turnos?", "ayuda": "", "opciones": ["Sí, en los dos", "Solo en la mañana", "Solo en la tarde"], "num": false}, {"id": "t8", "corto": "Quién cuenta al abrir", "texto": "Al abrir, ¿quién cuenta lo que hay?", "ayuda": "", "opciones": ["La encargada", "El cocinero", "El que abre el local"], "num": false}]}, {"id": "smart", "titulo": "SMART", "sub": "", "preguntas": [{"id": "s1", "corto": "Control de SMART", "texto": "¿La pollería también quiere controlar las compras y el inventario de SMART?", "ayuda": "SMART es el otro negocio que está en el mismo local.", "opciones": ["Solo lo de la pollería", "Todo, también SMART", "Solo las compras de SMART"], "num": false}, {"id": "s2", "corto": "Caja de SMART", "texto": "¿SMART tiene su propia caja?", "ayuda": "", "opciones": ["Sí, tiene su propia caja", "No, usa la misma caja chica", "Se anota aparte pero se mezcla a veces"], "num": false}]}, {"id": "detalles", "titulo": "Detalles", "sub": "", "preguntas": [{"id": "d1", "corto": "Corazón", "texto": "¿Qué corazón compran?", "ayuda": "", "opciones": ["Brasilero", "Argentino", "Paraguayo"], "num": false}, {"id": "d2", "corto": "Jaba de huevos", "texto": "¿Cuántos kilos trae una jaba de huevos?", "ayuda": "Elige el que más se parezca.", "opciones": ["22 kg", "21 kg", "23 kg"], "num": true}, {"id": "d3", "corto": "Hierbas, cómo", "texto": "¿Cómo compran el culantro, el perejil y la albahaca?", "ayuda": "", "opciones": ["Por atado", "Por paquete", "Por kilo"], "num": false}, {"id": "d4", "corto": "Hierbas, cuánto", "texto": "¿Cuánto trae un atado o paquete de esas hierbas?", "ayuda": "Más o menos, en gramos.", "opciones": ["100 g", "250 g", "500 g"], "num": true}, {"id": "d5", "corto": "Precio pollo SMART", "texto": "¿Cuánto cuesta hoy un pollo de SMART?", "ayuda": "", "opciones": ["S/ 12.50", "S/ 11.50", "S/ 13.50"], "num": true}, {"id": "d6", "corto": "200 ensaladas", "texto": "El 25 de noviembre en la noche salieron 200 ensaladas en una sola venta. ¿Qué pasó?", "ayuda": "", "opciones": ["Fue un error al digitar", "Fue un pedido muy grande de verdad", "Fue una prueba del sistema"], "num": false}, {"id": "d7", "corto": "Compras de prueba", "texto": "El 23/11 hubo una compra de S/ 30.90 y el 25/11 otra de S/ 10.90 en el sistema. ¿Fueron pruebas?", "ayuda": "", "opciones": ["Sí, las dos fueron pruebas", "No, fueron compras reales", "Una sí y la otra no"], "num": false}, {"id": "d8", "corto": "Venta con T", "texto": "En el sistema hay ventas con la letra T. ¿Qué significa?", "ayuda": "Salen con monto en cero.", "opciones": ["Venta anulada", "Venta pasada a otra cuenta o documento", "Cortesía o regalo"], "num": false}, {"id": "d9", "corto": "Gaseosas Makro", "texto": "Las gaseosas que se compran en Makro, ¿también se anotan en el cuaderno?", "ayuda": "", "opciones": ["Sí, también", "No, solo en el sistema", "A veces"], "num": false}, {"id": "d10", "corto": "Cobro de S/ 1", "texto": "¿A veces se cobra S/ 1 por la ensalada o la pala de papas?", "ayuda": "", "opciones": ["Sí, a veces", "No, siempre va gratis", "Solo si el cliente pide extra"], "num": false}]}, {"id": "recetas", "titulo": "Recetas y consumo", "sub": "", "preguntas": [{"id": "r1", "corto": "Papa por octavo", "texto": "¿Cuánta papa lleva un octavo de pollo?", "ayuda": "Más o menos.", "opciones": ["125 g", "150 g", "100 g"], "num": true}, {"id": "r2", "corto": "Arroz por plato", "texto": "¿Cuánto arroz lleva un plato?", "ayuda": "Ya cocido, como se sirve.", "opciones": ["150 g", "200 g", "250 g"], "num": true}, {"id": "r3", "corto": "Arroz por mostro", "texto": "¿Cuánto arroz lleva un mostro?", "ayuda": "Ya cocido, como se sirve.", "opciones": ["150 g", "200 g", "250 g"], "num": true}, {"id": "r4", "corto": "Arroz del menú", "texto": "¿Cuánto arroz lleva el menú?", "ayuda": "Ya cocido, como se sirve.", "opciones": ["150 g", "200 g", "250 g"], "num": true}, {"id": "r5", "corto": "Papa del menú", "texto": "¿Cuánta papa lleva el menú?", "ayuda": "Más o menos.", "opciones": ["100 g", "150 g", "200 g"], "num": true}, {"id": "r6", "corto": "Entrada del menú", "texto": "¿Qué lleva la entrada del menú?", "ayuda": "", "opciones": ["Ensalada", "Sopa", "Depende del día"], "num": false}, {"id": "r7", "corto": "Cambio de aceite", "texto": "¿Cada cuánto se cambia el aceite de la freidora?", "ayuda": "", "opciones": ["Cada día", "Cada 2 o 3 días", "Una vez por semana"], "num": false}, {"id": "r8", "corto": "Carbón por día", "texto": "En un día normal, ¿cuántos sacos de carbón se usan?", "ayuda": "", "opciones": ["1 saco", "2 sacos", "3 sacos"], "num": true}, {"id": "r9", "corto": "Pollos por día", "texto": "En un día normal, ¿cuántos pollos de la pollería se venden?", "ayuda": "No cuentes los de SMART.", "opciones": ["15 pollos", "10 pollos", "20 pollos"], "num": true}, {"id": "r10", "corto": "Papa por día", "texto": "En un día normal, ¿cuántos kilos de papa se usan?", "ayuda": "", "opciones": ["25 kg", "50 kg", "75 kg"], "num": true}, {"id": "r11", "corto": "Gaseosas", "texto": "¿Las gaseosas se cuentan por botella o por paquete?", "ayuda": "", "opciones": ["Por botella", "Por paquete", "De las dos formas"], "num": false}]}];
+var CLAVE = "encuesta_general_v1";
+var VER = 1;
+var estado = {resp:{}, paso:0};
+var Q = [];
+SECCIONES.forEach(function(s){s.preguntas.forEach(function(q){q.seccion=s.titulo;Q.push(q);});});
+var T = Q.length;           // paso 0 = saludo, 1..T preguntas, T+1 resumen
+var dirAtras = false;
+
+function cargar(){try{var r=localStorage.getItem(CLAVE);if(r){var o=JSON.parse(r);if(o&&o.resp)estado=o;}}catch(e){}}
+function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(estado));}catch(e){}}
+function R(id){if(!estado.resp[id])estado.resp[id]={op:"",otro:"",com:""};return estado.resp[id];}
+function respondida(id){var r=estado.resp[id];if(!r||!r.op)return false;if(r.op==="otro")return r.otro.trim()!=="";return true;}
+function contar(){var n=0;Q.forEach(function(q){if(respondida(q.id))n++;});return n;}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+function barra(){
+  var pct=estado.paso===0?0:Math.min(100,Math.round(estado.paso*100/(T+1)));
+  document.getElementById("pbi").style.width=pct+"%";
+  document.getElementById("pb").setAttribute("aria-valuenow",pct);
+}
+function ir(p){dirAtras=p<estado.paso;estado.paso=p;guardar();pintar();window.scrollTo(0,0);document.getElementById("main").focus({preventScroll:true});}
+
+function pintar(){
+  barra();
+  var m=document.getElementById("main");
+  if(estado.paso===0)saludo(m);
+  else if(estado.paso<=T)pregunta(m,estado.paso-1);
+  else resumen(m);
+}
+function pantalla(m){m.innerHTML="";var d=document.createElement("section");d.className="vidrio pantalla"+(dirAtras?" atras":"");m.appendChild(d);return d;}
+function pill(txt,cls,fn,padre){var b=document.createElement("button");b.type="button";b.className="pill "+cls;b.textContent=txt;b.onclick=fn;padre.appendChild(b);return b;}
+
+function saludo(m){
+  var d=pantalla(m);
+  d.innerHTML='<h1>Encuesta</h1>'+
+   '<p>Gracias por ayudarnos. Con tus respuestas la app va a calcular mejor las compras y lo que queda en el almacén.</p>'+
+   '<p class="ayuda">Si no sabes una respuesta, la puedes saltar. Se guarda sola: si sales, puedes volver y seguir.</p>';
+  var b=document.createElement("div");b.className="botones";d.appendChild(b);
+  if(contar()>0){
+    pill("Seguir donde me quedé","pri",function(){ir(1);},b);
+    var b2=document.createElement("div");b2.className="botones";d.appendChild(b2);
+    pill("Empezar de nuevo","sec",function(){if(confirm("¿Borrar lo que ya respondiste?")){estado={resp:{},paso:1};guardar();ir(1);}},b2);
+  } else pill("Empezar","pri",function(){ir(1);},b);
+}
+
+function pregunta(m,i){
+  var q=Q[i], r=R(q.id), d=pantalla(m);
+  var f=document.createElement("fieldset");
+  var lg=document.createElement("legend");lg.textContent=q.texto;f.appendChild(lg);
+  if(q.ayuda){var a=document.createElement("p");a.className="ayuda";a.textContent=q.ayuda;f.appendChild(a);}
+  var opts=q.opciones.concat(["Otra, escribir","Saltar, no sé"]), vals=["0","1","2","otro","skip"];
+  var campo=document.createElement("div");
+  opts.forEach(function(t,j){
+    var l=document.createElement("label");l.className="op"+(vals[j]==="skip"?" nose":"");
+    var inp=document.createElement("input");inp.type="radio";inp.name="q";inp.value=vals[j];inp.checked=r.op===vals[j];
+    inp.onchange=function(){r.op=vals[j];guardar();campo.className="campo"+(r.op==="otro"?"":" oculto");
+      if(r.op==="otro")setTimeout(function(){var e=document.getElementById("ot");if(e)e.focus();},30);};
+    var chk=document.createElement("span");chk.className="chk";chk.setAttribute("aria-hidden","true");
+    chk.innerHTML='<svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
+    var sp=document.createElement("span");sp.className="tx";sp.textContent=t;
+    l.appendChild(inp);l.appendChild(chk);l.appendChild(sp);f.appendChild(l);
+    if(vals[j]==="otro"){
+      campo.className="campo"+(r.op==="otro"?"":" oculto");
+      campo.innerHTML='<label class="t" for="ot">Escribe tu respuesta</label>';
+      var ti=document.createElement("input");ti.type="text";ti.id="ot";ti.value=r.otro;if(q.num)ti.setAttribute("inputmode","decimal");
+      ti.setAttribute("autocomplete","off");
+      ti.oninput=function(){r.otro=ti.value;guardar();};
+      campo.appendChild(ti);f.appendChild(campo);
+    }
+  });
+  var com=document.createElement("div");
+  var tieneCom=r.com&&r.com.trim()!=="";
+  var lnk=document.createElement("button");lnk.type="button";lnk.className="enlace"+(tieneCom?" oculto":"");lnk.textContent="Agregar un comentario";
+  var cc=document.createElement("div");cc.className=tieneCom?"":"oculto";
+  cc.innerHTML='<label class="t" for="co">Comentario (opcional)</label>';
+  var ta=document.createElement("textarea");ta.id="co";ta.value=r.com;ta.oninput=function(){r.com=ta.value;guardar();};
+  cc.appendChild(ta);
+  lnk.onclick=function(){lnk.className="enlace oculto";cc.className="";ta.focus();};
+  com.appendChild(lnk);com.appendChild(cc);f.appendChild(com);
+  d.appendChild(f);
+  var b=document.createElement("div");b.className="botones";d.appendChild(b);
+  pill("Atrás","sec atr",function(){ir(estado.paso-1);},b);
+  pill(i<T-1?"Siguiente":"Ver mis respuestas","pri",function(){ir(estado.paso+1);},b);
+}
+
+/* ---------- Texto de respuestas ---------- */
+function textoRespuesta(q){
+  var r=estado.resp[q.id];if(!r||!r.op)return {t:"(sin responder)",tipo:"sin_responder"};
+  if(r.op==="skip")return {t:"No sé",tipo:"saltada"};
+  if(r.op==="otro")return r.otro.trim()?{t:r.otro.trim(),tipo:"otro"}:{t:"(sin responder)",tipo:"sin_responder"};
+  return {t:q.opciones[parseInt(r.op,10)],tipo:"opcion"};
+}
+function construir(){
+  return Q.map(function(q,k){var x=textoRespuesta(q),r=estado.resp[q.id]||{};
+    return {id:q.id,seccion:q.seccion,n:String(k+1),pregunta:q.texto,corto:q.corto,respuesta:x.t,tipo:x.tipo,comentario:(r.com||"").trim()};});
+}
+function fechaHoy(){var d=new Date();return d.toLocaleDateString("es-PE")+" "+d.toLocaleTimeString("es-PE",{hour:"2-digit",minute:"2-digit"});}
+function textoLargo(filas){
+  var L=["ENCUESTA - Pollería","Fecha: "+fechaHoy(),""];
+  filas.forEach(function(f){L.push(f.n+". "+f.pregunta);L.push("   Respuesta: "+f.respuesta);if(f.comentario)L.push("   Comentario: "+f.comentario);});
+  return L.join("\n");
+}
+function textoCorto(filas){
+  return filas.map(function(f){var l=f.n+". "+f.corto+": "+f.respuesta;if(f.comentario)l+=" ("+f.comentario+")";return l;}).join("\n");
+}
+var LIM=1400;
+function partesWA(filas){
+  var enc="ENCUESTA - Pollería\n"+fechaHoy();
+  var lineas=textoCorto(filas).split("\n"),partes=[],act="";
+  lineas.forEach(function(l){if((act+"\n"+l).length>LIM&&act){partes.push(act);act="";}act+=(act?"\n":"")+l;});
+  if(act)partes.push(act);
+  return partes.map(function(p,i){return enc+(partes.length>1?" (parte "+(i+1)+" de "+partes.length+")":"")+"\n\n"+p;});
+}
+
+function resumen(m){
+  var d=pantalla(m),filas=construir();
+  var sin=filas.filter(function(f){return f.tipo==="sin_responder";}).length;
+  var h='<h1>¡Gracias!</h1><p>Tus respuestas ayudan a que la app cuente bien las compras y el almacén. Revísalas y mándalas cuando quieras.</p>';
+  if(sin>0)h+='<div class="aviso" role="status">Algunas quedaron sin responder. Puedes mandarlas así o tocar <b>Cambiar</b> para completarlas.</div>';
+  h+='<div class="lista">';
+  filas.forEach(function(f,idx){
+    h+='<div class="res"><span class="p">'+esc(f.pregunta)+'</span><span class="r">'+esc(f.respuesta)+'</span>'+(f.comentario?'<span class="c">'+esc(f.comentario)+'</span>':'')+
+       '<button type="button" class="enlace" data-i="'+idx+'" aria-label="Cambiar la respuesta: '+esc(f.pregunta)+'">Cambiar</button></div>';
+  });
+  h+='</div><h3>Enviar</h3><div id="acciones"></div><div id="msg" role="status" aria-live="polite"></div>';
+  d.innerHTML=h;
+  d.querySelectorAll("button[data-i]").forEach(function(b){b.onclick=function(){ir(parseInt(b.dataset.i,10)+1);};});
+  var ac=document.getElementById("acciones"),partes=partesWA(filas);
+  if(partes.length===1){pill("Enviar por WhatsApp","pri una",function(){abrirWA(partes[0]);},ac);}
+  else{
+    var av=document.createElement("div");av.className="aviso";av.innerHTML="Son muchas respuestas para un solo mensaje, así que van en <b>"+partes.length+" partes</b>. Si prefieres, usa <b>Descargar archivo</b> y mándalo.";ac.appendChild(av);
+    partes.forEach(function(p,i){pill("WhatsApp: parte "+(i+1)+" de "+partes.length,"pri una",function(){abrirWA(p);},ac);});
+  }
+  pill("Copiar respuestas","sec una",function(){copiar(textoLargo(filas));},ac);
+  pill("Descargar archivo","sec una",function(){descargar(filas);},ac);
+}
+function msg(t){var e=document.getElementById("msg");if(e){e.className="ok";e.textContent=t;}}
+function abrirWA(texto){
+  var url="https://wa.me/?text="+encodeURIComponent(texto);
+  window.__ultimaWA=url;
+  var w=null;try{w=window.open(url,"_blank");}catch(e){}
+  if(!w){location.href=url;}
+  msg("Se abrió WhatsApp. Elige a quién mandarlo.");
+}
+function copiar(t){
+  function ok(){msg("Listo, copiado. Ya puedes pegarlo donde quieras.");}
+  function viejo(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){msg("No se pudo copiar. Usa Descargar archivo.");}document.body.removeChild(ta);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,viejo);}else viejo();
+}
+function bajar(nombre,mime,contenido){
+  var b=new Blob([contenido],{type:mime}),u=URL.createObjectURL(b),a=document.createElement("a");
+  a.href=u;a.download=nombre;document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(u);},4000);
+}
+function descargar(filas){
+  var json=JSON.stringify({encuesta:"Encuesta general - Pollería",version:VER,fecha:new Date().toISOString(),respuestas:filas},null,2);
+  bajar("respuestas_encuesta.json","application/json",json);
+  setTimeout(function(){bajar("respuestas_encuesta.txt","text/plain;charset=utf-8",textoLargo(filas));},500);
+  msg("Se descargaron 2 archivos: respuestas_encuesta.json y respuestas_encuesta.txt. Si no aparecen, abre esta página en Chrome o usa Copiar respuestas.");
+}
+cargar();
+if(estado.paso>T+1||estado.paso<0)estado.paso=0;
+pintar();
+</script>
+</body>
+</html>
